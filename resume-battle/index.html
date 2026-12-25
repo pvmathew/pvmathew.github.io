@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resume battle</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:#17191d;color:#f1f1ee;font:16px/1.45 system-ui,Roboto,sans-serif}
+button{font:inherit;color:inherit;border:0;border-radius:10px;padding:0 18px;min-height:48px;background:#33373f;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.main{background:#ffd166;color:#17191d;font-weight:700}
+[hidden]{display:none!important}
+#game{height:100dvh;display:flex;flex-direction:column;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));overflow:hidden}
+header{display:flex;align-items:center;gap:12px}
+h1{font-size:18px;line-height:1.25;margin:0;flex:1}h1 small{display:block;font-size:14px;font-weight:400;color:#b9bcc3}
+#undo{min-height:44px}#undo:disabled{visibility:hidden}
+#cards{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.card{flex:1;min-height:0;min-width:0;position:relative}
+.pic{display:block;width:100%;height:100%;padding:0;background:#fff;border-radius:6px;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.zoom{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 14px;font-size:14px;box-shadow:0 1px 6px #0006}
+#msg{max-width:520px;margin:auto;padding:16px;text-align:center}
+.row{display:flex;gap:10px;margin-top:10px}.row button{flex:1}
+.bit{position:fixed;top:0;left:0;pointer-events:none;z-index:9;line-height:1}
+#msg h1{font-size:24px;margin-bottom:12px}#msg .btn{width:100%;margin-top:10px}#msg img{height:auto}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#17191d;overflow:auto}
+dialog img{display:block;width:max(100vw,816px);max-width:none;margin:auto}
+#close{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom))}
+.won{animation:won .35s ease-out;z-index:1}.lost{animation:lost .35s ease-in forwards}
+@keyframes won{40%{transform:scale(1.04) rotate(-1deg)}}
+@keyframes lost{to{transform:translateY(60px) rotate(4deg);opacity:0}}
+/* Phones: trim the page's blank margins so the text is bigger. */
+@media(max-width:799px){#cards .pic img{width:116%;height:116%;margin:-5% 0 0 -8%;max-width:none}.zoom{right:6px;bottom:6px;min-width:44px;padding:0 10px}}
+@media(min-width:800px){
+ #cards{flex-direction:row;justify-content:center;gap:20px}
+ .card{flex:0 1 auto;height:100%;aspect-ratio:816/1056}
+ dialog img{width:min(1100px,96vw)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section id="msg"></section>
+<main id="game" hidden>
+  <header><h1 aria-live="polite">Tap the one that's easier to read<small id="count"></small></h1><button id="undo">Undo</button></header>
+  <div id="cards"></div>
+</main>
+<dialog id="zoom" aria-label="Zoomed resume"><img alt=""><button id="close" class="main">Close</button></dialog>
+<script>
+// Number (as in the 50-style ranking) and look of each contestant.
+const RESUMES={37:'Source Sans, dark blue titles',27:'Source Sans, black with lines',47:'Source Sans, deep pink headings',35:'Roboto, dark blue titles',29:'Source Serif, black with lines',39:'Source Serif, dark blue titles',1:'Arial, deep pink titles',10:'Source Code Pro, deep pink titles'};
+const IDS=Object.keys(RESUMES),PICKS=IDS.length-1;
+const $=s=>document.querySelector(s),src=id=>`img/${id}.png`;
+let queue,past,busy=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Knockout: the first two in the queue fight and the winner goes to the back.
+function start(){queue=shuffle([...IDS]);past=[];draw()}
+async function pick(id){
+  if(busy)return;busy=true;
+  navigator.vibrate?.(past.length===PICKS-1?[30,60,80]:20);
+  [...$('#cards').children].forEach((c,i)=>c.classList.add(queue[i]===id?'won':'lost'));
+  await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:350));
+  past.push(queue);queue=[...queue.slice(2),id];busy=false;
+  queue.length>1?draw():finish(id);
+}
+function undo(){if(!busy&&past.length){queue=past.pop();draw()}}
+function draw(){
+  $('#msg').hidden=true;$('#game').hidden=false;
+  const n=past.length;
+  $('#count').textContent=`${n+1} / ${PICKS}`;
+  $('#undo').disabled=!n;
+  $('#cards').replaceChildren(...queue.slice(0,2).map((id,i)=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<button class="pic" aria-label="Keep resume ${i+1}"><img src="${src(id)}" alt=""></button><button class="zoom" aria-label="Zoom in on resume ${i+1}">Zoom</button>`;
+    c.firstChild.onclick=()=>pick(id);c.lastChild.onclick=()=>zoom(id);return c}));
+  scrollTo(0,0);
+}
+function zoom(id){const z=$('#zoom');z.querySelector('img').src=src(id);z.showModal();z.scrollTo(0,0)}
+$('#close').onclick=()=>$('#zoom').close();$('#undo').onclick=undo;
+function finish(id){
+  const second=past.at(-1).slice(0,2).find(x=>x!==id);
+  $('#game').hidden=true;$('#msg').hidden=false;
+  $('#msg').innerHTML=`<h1>Winner: No. ${id}</h1><button class="pic" aria-label="Zoom in on the winner"><img src="${src(id)}" alt="The winning resume"></button><button class="btn main" id="share">Send to Pavin</button><div class="row"><button id="back">Undo</button><button id="again">Play again</button></div>`;
+  $('#msg .pic').onclick=()=>zoom(id);$('#again').onclick=start;$('#back').onclick=undo;
+  $('#share').onclick=async e=>{
+    const text=`Winner: No. ${id} (${RESUMES[id]}). Runner-up: No. ${second} (${RESUMES[second]}).`;
+    try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);e.target.textContent='Copied'}}
+    catch(x){if(x.name!=='AbortError')prompt('Copy this:',text)}
+  };
+  scrollTo(0,0);confetti();
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const R=(a,b)=>a+Math.random()*(b-a),W=innerWidth,H=innerHeight;
+  for(let i=0;i<60;i++){
+    const e=document.createElement('span'),t=['🦥','🐉','👾','🍣','🎮','📄','🥒','🦥'][i%8],slow=t==='🦥';
+    e.className='bit';e.textContent=t;e.setAttribute('aria-hidden','true');e.style.fontSize=R(20,slow?56:38)+'px';document.body.append(e);
+    const x=R(0,W-30),d=R(-90,90),turn=R(-720,720),at=(dx,y,a,s)=>({transform:`translate(${x+dx}px,${y}px) rotate(${a}deg) scale(${s})`});
+    e.animate([at(0,-70,0,1),at(d,H*.3,turn*.3,1.3),at(-d,H*.65,turn*.6,.8),at(d,H+70,turn,1.2)],{duration:slow?R(5000,7500):R(1800,3400),delay:R(0,900),fill:'both',easing:'linear'}).onfinish=()=>e.remove();
+  }
+}
+start();
+IDS.forEach(id=>{new Image().src=src(id)});
+</script>
+</body>
+</html>
