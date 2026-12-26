@@ -1,170 +1,174 @@
-$(document).ready(function () {
-  loadLanguage();
-  scrollFromNavLinks();
-  slideAboutFromRight();
-  slideProjectsOnHover();
+const root = document.documentElement;
+const dialog = document.querySelector("dialog");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+const STAR_GAP = 290;
+const STAR_HEIGHTS = [60, 150, 40, 175, 75, 165, 45, 140];
+const STAR_CENTER = 21;
+const TEXT_ROOM = 175;
+
+let posts = [];
+
+const both = (en, ja) => {
+  const span = document.createElement("span");
+  span.className = "both";
+  for (const [lang, text] of Object.entries({ en, ja })) {
+    const part = document.createElement("span");
+    part.lang = lang;
+    part.textContent = text;
+    span.append(part);
+  }
+  return span;
+};
+
+const bothTitles = ({ title }) => both(title.en, title.ja ?? title.en);
+
+const bothDates = ({ date }) => {
+  const format = (locale, month) =>
+    new Date(date).toLocaleDateString(locale, {
+      year: "numeric",
+      month,
+      day: "numeric",
+      timeZone: "UTC",
+    });
+  return both(format("en-US", "short"), format("ja-JP", "long"));
+};
+
+const setLanguage = (language) => {
+  root.lang = language;
+  localStorage.setItem("language", language);
+  showActiveLanguage();
+};
+
+const showActiveLanguage = () => {
+  for (const button of document.querySelectorAll("[data-language]"))
+    button.setAttribute("aria-pressed", button.dataset.language === root.lang);
+};
+
+const drawPosts = () => {
+  const stars = posts.map((post, i) => ({
+    post,
+    x: STAR_GAP * (i + 0.5),
+    y: STAR_HEIGHTS[i % STAR_HEIGHTS.length],
+  }));
+  const width = STAR_GAP * stars.length;
+  const height = Math.max(...stars.map(({ y }) => y)) + TEXT_ROOM;
+
+  const track = document.createElement("div");
+  track.className = "track";
+  track.style.width = `${width}px`;
+  track.style.height = `${height}px`;
+
+  const points = stars.map(({ x, y }) => `${x},${y + STAR_CENTER}`).join(" ");
+  track.innerHTML = `<svg class="line" aria-hidden="true" width="${width}" height="${height}"><polyline points="${points}" /></svg>`;
+
+  for (const { post, x, y } of stars) {
+    const star = document
+      .getElementById("star")
+      .content.firstElementChild.cloneNode(true);
+    star.href = `#post-${post.slug}`;
+    star.style.left = `${x}px`;
+    star.style.top = `${y}px`;
+    star.querySelector(".title").append(bothTitles(post));
+    star.querySelector("small").append(bothDates(post));
+    track.append(star);
+  }
+  document.querySelector(".posts").replaceChildren(track);
+};
+
+const postInAddress = () =>
+  posts.find(({ slug }) => location.hash === `#post-${slug}`);
+
+const loadPost = async ({ slug }) => {
+  const [{ marked }, response] = await Promise.all([
+    import("./vendor/marked.esm.js"),
+    fetch(`posts/${slug}.md`),
+  ]);
+  if (!response.ok) throw new Error(`posts/${slug}.md: ${response.status}`);
+  return marked.parse(await response.text());
+};
+
+const openPost = async (post) => {
+  const prose = dialog.querySelector(".prose");
+  dialog.querySelector("#post-date").replaceChildren(bothDates(post));
+  dialog.querySelector("#post-title").replaceChildren(bothTitles(post));
+  prose.replaceChildren();
+  dialog.classList.remove("leaving");
+  if (!dialog.open) dialog.showModal();
+
+  let html;
+  try {
+    html = await loadPost(post);
+  } catch (error) {
+    console.error(error);
+    html = "<p>This post didn't load. Please try again in a moment.</p>";
+  }
+  if (postInAddress() === post) prose.innerHTML = html;
+};
+
+const closePost = () => {
+  if (!dialog.open || dialog.classList.contains("leaving")) return;
+  if (calm.matches) return dialog.close();
+  dialog.classList.add("leaving");
+};
+
+const followAddress = () => {
+  const post = postInAddress();
+  if (post) openPost(post);
+  else closePost();
+};
+
+const leavePost = () => {
+  history.replaceState(null, "", location.pathname + location.search);
+  followAddress();
+};
+
+// Emoji sit at a different height in every system font, so measure this one
+// and nudge it until its middle lines up with the name.
+const centerSloth = () => {
+  const sloth = document.querySelector(".sloth");
+  const context = document.createElement("canvas").getContext("2d");
+  context.font = `100px ${getComputedStyle(sloth).fontFamily}`;
+  const box = context.measureText(sloth.textContent);
+  const offset =
+    (box.actualBoundingBoxAscent -
+      box.actualBoundingBoxDescent -
+      box.fontBoundingBoxAscent +
+      box.fontBoundingBoxDescent) /
+    200;
+  sloth.style.transform = `translateY(${offset}em)`;
+};
+
+// The scrolling descriptions need a second copy to loop without a gap.
+const loopDescriptions = () => {
+  for (const run of document.querySelectorAll(".run")) {
+    const copy = run.firstElementChild.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    run.append(copy);
+  }
+};
+
+showActiveLanguage();
+centerSloth();
+loopDescriptions();
+
+for (const button of document.querySelectorAll("[data-language]"))
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
+
+dialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  leavePost();
 });
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog || event.target.closest(".close")) leavePost();
+});
+dialog.addEventListener("animationend", (event) => {
+  if (event.target === dialog && dialog.classList.contains("leaving"))
+    dialog.close();
+});
+addEventListener("hashchange", followAddress);
 
-const loadLanguage = () => {
-  localStorage.getItem("language") == null ? setLanguage("en") : false;
-  $.ajax({
-    url: "/lang/" + localStorage.getItem("language") + ".json",
-    dataType: "json",
-    success: (language) => {
-      $("#top-link").text(language["top-link"]);
-      $("#projects-link").text(language["projects-link"]);
-      $("#contact-link").text(language["contact-link"]);
-      $("#resume-link").text(language["resume-link"]);
-
-      $("#top-text h1").text(language["top-head"]);
-      $("#top-text h2").text(language["top-flavor"]);
-      $("#top-text a").text(language["learn-more-button"]);
-
-      $("#see-more div h1").text(language["other-projects"]);
-
-      $("#contact h1").text(language["get-in-touch"]);
-
-      $("#picrosso div.desc").text(language["picrosso"]);
-      $("#metube div.desc").text(language["metube"]);
-      $("#trading-club div.desc").text(language["nhtc"]);
-      $("#recipe div.desc").text(language["recipe"]);
-
-      $("#about h2").text(language["who-am-i"]);
-      $("#about-1").text(language["about-1"]);
-      $("#about-2").text(language["about-2"]);
-      $("#about-3").text(language["about-3"]);
-      $("#about-4").text(language["see-my-work"]);
-    },
-  });
-};
-
-const setLanguage = (lang) => {
-  localStorage.setItem("language", lang);
-  window.location.reload();
-};
-
-const openMenu = () => {
-  $("nav").toggleClass("responsive");
-};
-
-const scrollFromNavLinks = () => {
-  $('a[href*="#"]').on("click", function (e) {
-    let div = $($(this).attr("href"));
-    let topPosition =
-      div[0].id === "contact"
-        ? $(document).height() - $(window).height()
-        : div.offset().top - 20;
-    let animationDuration = topPosition > 500 ? 800 : 500;
-    $("html").animate(
-      {
-        scrollTop: topPosition,
-      },
-      animationDuration,
-      "swing"
-    );
-  });
-};
-
-const slideAboutFromRight = () => {
-  $("#learn-more-button").click(() => {
-    $("#about").toggleClass("show");
-    $("#container").toggleClass("push-left");
-    $("#container-overlay").toggleClass("activate");
-    $("body").addClass("no-scroll");
-  });
-
-  $("#container-overlay").click((e) => {
-    $("#about").toggleClass("show");
-    $("#container").toggleClass("push-left");
-    $("#container-overlay").toggleClass("activate");
-    $("body").removeClass("no-scroll");
-  });
-};
-
-const slideProjectsOnHover = () => {
-  $("#projects").on("mouseover", "div.project", (event) => {
-    let target = event.target.id;
-    switch (target) {
-      case "picrosso":
-        $("#picrosso div").removeClass("hide");
-        $("#picrosso img").removeClass("darken");
-        break;
-      case "metube":
-        $("#picrosso").css("clip-path", "polygon(0 0, 5% 0, 25% 100%, 0 100%)");
-        $("#picrosso img").addClass("darken");
-        $("#picrosso div").addClass("hide");
-        $("#metube div").removeClass("hide");
-        $("#metube img").removeClass("darken");
-        break;
-      case "trading-club":
-        $("#picrosso div").addClass("hide");
-        $("#picrosso img").addClass("darken");
-        $("#metube img").addClass("darken");
-        $("#metube div").addClass("hide");
-        $("#trading-club div").removeClass("hide");
-        $("#trading-club img").removeClass("darken");
-        $("#picrosso").css("clip-path", "polygon(0 0, 5% 0, 25% 100%, 0 100%)");
-        $("#metube").css("clip-path", "polygon(0 0, 15% 0, 35% 100%, 0 100%)");
-        break;
-      case "recipe":
-        $("#recipe div").removeClass("hide");
-        $("#recipe img").removeClass("darken");
-        $("#picrosso div").addClass("hide");
-        $("#picrosso img").addClass("darken");
-        $("#metube img").addClass("darken");
-        $("#metube div").addClass("hide");
-        $("#trading-club img").addClass("darken");
-        $("#trading-club div").addClass("hide");
-        $("#picrosso").css("clip-path", "polygon(0 0, 5% 0, 25% 100%, 0 100%)");
-        $("#metube").css("clip-path", "polygon(0 0, 15% 0, 35% 100%, 0 100%)");
-        $("#trading-club").css(
-          "clip-path",
-          "polygon(0 0, 25% 0, 45% 100%, 0 100%)"
-        );
-        break;
-    }
-  });
-
-  $("#projects").on("mouseleave", "div.project", (event) => {
-    let target = event.target.id;
-    switch (target) {
-      case "picrosso":
-      case "metube":
-        $("#metube div").addClass("hide");
-        $("#metube img").addClass("darken");
-        $("#picrosso div").removeClass("hide");
-        $("#picrosso img").removeClass("darken");
-        $("#picrosso").css(
-          "clip-path",
-          "polygon(0 0, 45% 0, 65% 100%, 0 100%)"
-        );
-        break;
-      case "trading-club":
-        $("#trading-club div").addClass("hide");
-        $("#trading-club img").addClass("darken");
-        $("#picrosso div").removeClass("hide");
-        $("#picrosso img").removeClass("darken");
-        $("#picrosso").css(
-          "clip-path",
-          "polygon(0 0, 45% 0, 65% 100%, 0 100%)"
-        );
-        $("#metube").css("clip-path", "polygon(0 0, 55% 0, 75% 100%, 0 100%)");
-        break;
-      case "recipe":
-        $("#recipe div").addClass("hide");
-        $("#recipe img").addClass("darken");
-        $("#picrosso div").removeClass("hide");
-        $("#picrosso img").removeClass("darken");
-        $("#picrosso").css(
-          "clip-path",
-          "polygon(0 0, 45% 0, 65% 100%, 0 100%)"
-        );
-        $("#metube").css("clip-path", "polygon(0 0, 55% 0, 75% 100%, 0 100%)");
-        $("#trading-club").css(
-          "clip-path",
-          "polygon(0 0, 65% 0, 85% 100%, 0 100%)"
-        );
-        break;
-    }
-  });
-};
+posts = await (await fetch("posts/posts.json")).json();
+posts.sort((a, b) => b.date.localeCompare(a.date));
+drawPosts();
+followAddress();
