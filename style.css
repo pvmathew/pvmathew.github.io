@@ -285,7 +285,7 @@ section {
 
 section,
 footer {
-  scroll-margin-top: calc(64px + 8vh);
+  scroll-margin-top: 64px;
 }
 
 .panel,
@@ -331,7 +331,6 @@ article {
 #blog {
   margin-top: -26px;
   padding-bottom: 20px;
-  scroll-margin-top: calc(64px + 15vh);
 }
 
 .posts {
@@ -1069,14 +1068,8 @@ article {
     margin-left: -40%;
   }
 
-  section,
-  footer {
-    scroll-margin-top: calc(52px + 3vh);
-  }
-
   #blog {
     margin-top: 0;
-    scroll-margin-top: calc(52px + 9vh);
   }
 
   .panel {
