@@ -182,16 +182,25 @@ nav .both,
   justify-items: center;
 }
 
-nav > a {
+#sections {
+  display: flex;
+  gap: 0 30px;
+}
+
+#sections a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   text-decoration: none;
 }
 
-nav > a:hover {
+#sections a:hover {
   text-decoration: underline 3px;
   text-underline-offset: 6px;
+}
+
+.menu {
+  display: none;
 }
 
 .languages {
@@ -981,14 +990,65 @@ article {
 
 @container (max-width: 760px) {
   nav {
-    gap: 0 clamp(6px, 26cqw - 86px, 16px);
+    flex-wrap: nowrap;
+    column-gap: 12px;
     padding-block: 4px;
-    font-size: 16px;
+    white-space: nowrap;
   }
 
-  .languages {
-    flex-basis: 100%;
-    justify-content: flex-end;
+  .languages button {
+    padding: 0 10px;
+  }
+
+  .menu {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .arrow {
+    width: 18px;
+    height: 12px;
+  }
+
+  .menu[aria-expanded="true"] .arrow {
+    transform: scaleY(-1);
+  }
+
+  #sections {
+    display: none;
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 14px;
+    min-width: 200px;
+    flex-direction: column;
+    background: var(--night);
+    box-shadow:
+      0 -3px 0 #fff,
+      0 3px 0 #fff,
+      -3px 0 0 #fff,
+      3px 0 0 #fff;
+  }
+
+  .menu[aria-expanded="true"] + #sections {
+    display: flex;
+  }
+
+  #sections a {
+    min-height: 48px;
+    padding: 0 18px;
+  }
+
+  #sections .both {
+    justify-items: start;
+  }
+
+  #sections [aria-current="true"] {
+    color: var(--green);
   }
 
   .intro {
@@ -1000,7 +1060,6 @@ article {
   }
 
   .intro p {
-    grid-column: 1 / -1;
     font-size: 18px;
   }
 
@@ -1012,12 +1071,12 @@ article {
 
   section,
   footer {
-    scroll-margin-top: calc(92px + 3vh);
+    scroll-margin-top: calc(52px + 3vh);
   }
 
   #blog {
     margin-top: 0;
-    scroll-margin-top: calc(92px + 9vh);
+    scroll-margin-top: calc(52px + 9vh);
   }
 
   .panel {

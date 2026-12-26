@@ -123,6 +123,34 @@ const leavePost = () => {
   followAddress();
 };
 
+const menu = document.querySelector(".menu");
+
+const toggleMenu = (open) => menu.setAttribute("aria-expanded", open);
+
+const showCurrentSection = (id) => {
+  for (const link of document.querySelectorAll("#sections a")) {
+    const isCurrent = link.hash === `#${id}`;
+    link.setAttribute("aria-current", isCurrent);
+    if (isCurrent)
+      menu
+        .querySelector(".current")
+        .replaceChildren(link.firstElementChild.cloneNode(true));
+  }
+};
+
+// The current section is the one crossing the middle of the screen.
+const trackCurrentSection = () => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries)
+        if (isIntersecting) showCurrentSection(target.id || "top");
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  for (const part of document.querySelectorAll("header, section, footer"))
+    observer.observe(part);
+};
+
 // Emoji sit at a different height in every system font, so measure this one
 // and nudge it until its middle lines up with the name.
 const centerSloth = () => {
@@ -151,6 +179,8 @@ const loopDescriptions = () => {
 showActiveLanguage();
 centerSloth();
 loopDescriptions();
+showCurrentSection("top");
+trackCurrentSection();
 
 for (const button of document.querySelectorAll("[data-language]"))
   button.addEventListener("click", () => setLanguage(button.dataset.language));
@@ -167,6 +197,15 @@ dialog.addEventListener("animationend", (event) => {
     dialog.close();
 });
 addEventListener("hashchange", followAddress);
+
+document.addEventListener("click", ({ target }) =>
+  toggleMenu(
+    menu.contains(target) && menu.getAttribute("aria-expanded") === "false",
+  ),
+);
+document.addEventListener("keydown", ({ key }) => {
+  if (key === "Escape") toggleMenu(false);
+});
 
 posts = await (await fetch("posts/posts.json")).json();
 posts.sort((a, b) => b.date.localeCompare(a.date));
