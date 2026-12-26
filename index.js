@@ -151,6 +151,18 @@ const trackCurrentSection = () => {
     observer.observe(part);
 };
 
+// Menu clicks center a section that fits on the screen. A tall one starts just
+// below the menu, and a short one never sits further down than an eighth.
+const placeSection = (section) => {
+  const content = section.querySelector(".rise, .contact");
+  if (!content) return;
+  const menuHeight = document.querySelector("nav").offsetHeight;
+  const space = innerHeight - menuHeight;
+  const centered = (space - content.offsetHeight) / 2;
+  const gap = Math.min(Math.max(centered, space / 25), space / 8);
+  section.style.scrollMarginTop = `${menuHeight + gap - content.offsetTop}px`;
+};
+
 // Emoji sit at a different height in every system font, so measure this one
 // and nudge it until its middle lines up with the name.
 const centerSloth = () => {
@@ -184,6 +196,11 @@ trackCurrentSection();
 
 for (const button of document.querySelectorAll("[data-language]"))
   button.addEventListener("click", () => setLanguage(button.dataset.language));
+
+for (const link of document.querySelectorAll("#sections a"))
+  link.addEventListener("click", () =>
+    placeSection(document.querySelector(link.hash)),
+  );
 
 dialog.addEventListener("cancel", (event) => {
   event.preventDefault();
