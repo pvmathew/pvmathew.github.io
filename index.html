@@ -1,201 +1,713 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio - Pavin Mathew</title>
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <title>Pavin Mathew</title>
+    <meta
+      name="description"
+      content="Tech lead, currently living in Japan. I love to build web apps and make games!"
+    />
+    <meta name="theme-color" content="#0f0f0f" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro&family=Inconsolata&family=Montserrat:wght@400;700&display=swap"
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦥</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="index.js"></script>
+    <script>
+      // Runs before the first paint so the page never flashes the wrong language.
+      if (localStorage.getItem("language") === "ja")
+        document.documentElement.lang = "ja";
+    </script>
+    <script type="module" src="index.js"></script>
   </head>
   <body>
-    <div id="container">
-      <div id="container-overlay"></div>
-      <nav>
-        <a id="menu-button" onclick="openMenu()"
-          >Menu <i class="arrow down"></i
-        ></a>
-        <ul>
-          <li><a class="nav-link" id="top-link" href="#top">Top</a></li>
-          <li>
-            <a class="nav-link" id="projects-link" href="#projects">Projects</a>
-          </li>
-          <li>
-            <a class="nav-link" id="contact-link" href="#contact">Contact</a>
-          </li>
-        </ul>
-        <div class="langs">
-          <a class="lang jp" onclick="setLanguage('ja')">日本語</a>
-          <span style="color: gray">|</span>
-          <a class="lang en" onclick="setLanguage('en')">English</a>
-        </div>
-      </nav>
-      <div id="top">
-        <div class="top-image">
-          <pre style="white-space: pre-wrap">
-<code>
-<span style="color:rgb(171, 75, 184)">class</span> <span style="color: rgb(211, 61, 35);">WebDeveloper</span> {
-  <span style="color:rgb(171, 75, 184)" >constructor</span>(<span>firstName</span>, <span>lastName</span>, <span>skills</span>) {
-    <span style="color: rgb(211, 61, 35);">this</span>.<span>firstName</span> = <span style="color: rgb(211, 61, 35);">this</span>.<span>firstName</span>;
-    <span style="color: rgb(211, 61, 35);">this</span>.<span>lastName</span> = <span style="color: rgb(211, 61, 35);">this</span>.<span>lastName</span>;
-    <span style="color: rgb(211, 61, 35);">this</span>.<span>skills</span> = <span style="color: rgb(211, 61, 35);">this</span>.<span>skills</span>;
-  }
-}
-
-<span style="color:rgb(171, 75, 184)" >const</span> <span style="color: rgb(70, 146, 136);">Pavin</span> = <span style="color:rgb(171, 75, 184)">new</span> <span style="color: rgb(211, 61, 35);">WebDeveloper</span>(
-  <span  style="color: rgb(117, 36, 47);">"Pavin"</span>, 
-  <span style="color: rgb(117, 36, 47);">"Mathew"</span>, 
-  { 
-      <span>frontEnd</span>: [<span style="color: rgb(117, 36, 47);">"HTML"</span>, <span style="color: rgb(117, 36, 47)">"CSS"</span>, <span style="color: rgb(117, 36, 47);">"JS"</span>, <span style="color: rgb(117, 36, 47);">"TS"</span>, <span style="color: rgb(117, 36, 47);">"React"</span>], 
-      <span>backEnd</span>: [<span style="color: rgb(117, 36, 47);">"Ruby"</span>, <span style="color: rgb(117, 36, 47);">"Rails"</span>, <span style="color: rgb(117, 36, 47);">"PSQL"</span>]
-  },
-)
-</code>
-</pre>
-        </div>
-        <div id="top-text">
-          <h1>Hey. I'm Pavin Mathew. 🦥</h1>
-          <h2>I code web apps.</h2>
-          <a id="learn-more-button">Learn more about me.</a>
-        </div>
+    <div class="page" id="top">
+      <div class="dusk" aria-hidden="true"></div>
+      <div class="sky" aria-hidden="true">
+        <div class="stars far"></div>
+        <div class="stars near"></div>
+        <div class="stars twinkling"></div>
       </div>
-      <div id="projects">
-        <div class="project" id="picrosso">
-          <img src="./assets/picrosso1.webp" />
 
-          <div class="description">
-            <div class="head">
-              <h1>PicrossO</h1>
+      <nav>
+        <button class="menu" aria-expanded="false" aria-controls="sections">
+          <span class="current"></span>
+          <svg
+            class="arrow"
+            aria-hidden="true"
+            viewBox="0 0 9 6"
+            shape-rendering="crispEdges"
+            fill="currentColor"
+          >
+            <path
+              d="M0 0h2v1h-2zM7 0h2v1h-2zM0 1h3v1h-3zM6 1h3v1h-3zM1 2h3v1h-3zM5 2h3v1h-3zM2 3h5v1h-5zM3 4h3v1h-3zM4 5h1v1h-1z"
+            ></path>
+          </svg>
+        </button>
+        <div id="sections">
+          <a href="#top">
+            <span class="both">
+              <span lang="en">Top</span>
+              <span lang="ja">トップ</span>
+            </span>
+          </a>
+          <a href="#blog">
+            <span class="both">
+              <span lang="en">Blog</span>
+              <span lang="ja">ブログ</span>
+            </span>
+          </a>
+          <a href="#portfolio">
+            <span class="both">
+              <span lang="en">Portfolio</span>
+              <span lang="ja">作品</span>
+            </span>
+          </a>
+          <a href="#history">
+            <span class="both">
+              <span lang="en">History</span>
+              <span lang="ja">経歴</span>
+            </span>
+          </a>
+          <a href="#contact">
+            <span class="both">
+              <span lang="en">Contact</span>
+              <span lang="ja">連絡先</span>
+            </span>
+          </a>
+        </div>
+        <span class="languages">
+          <button data-language="en">English</button>
+          <button data-language="ja" lang="ja">日本語</button>
+        </span>
+      </nav>
+
+      <header>
+        <div class="intro">
+          <span class="sloth" role="img" aria-label="Sloth">🦥</span>
+          <h1>
+            <span class="both">
+              <span lang="en"
+                ><img src="assets/name.svg" alt="Pavin Mathew"
+              /></span>
+              <span lang="ja">パヴィン・マシュー</span>
+            </span>
+          </h1>
+          <p>
+            <span class="both">
+              <span lang="en"
+                >Tech lead, currently living in Japan. I love to build web apps
+                and make games!</span
+              >
+              <span lang="ja"
+                >日本在住のテックリードです。ウェブアプリやゲームを作るのが大好きです！</span
+              >
+            </span>
+          </p>
+        </div>
+        <img
+          class="cliff"
+          src="assets/dragon.svg"
+          alt="A pixel art dragon sitting on a white cliff at night"
+        />
+      </header>
+
+      <main>
+        <section id="blog">
+          <div class="open rise">
+            <div class="heading">
+              <h2>
+                <span class="both">
+                  <span lang="en">Blog</span>
+                  <span lang="ja">ブログ</span>
+                </span>
+              </h2>
+              <p>
+                <span class="both">
+                  <span lang="en"
+                    >Just a place to jot down my thoughts every now and
+                    then.</span
+                  >
+                  <span lang="ja"
+                    >ときどき思ったことを書き留める場所です。</span
+                  >
+                </span>
+              </p>
+            </div>
+            <div
+              class="posts"
+              tabindex="0"
+              role="group"
+              aria-label="Posts"
+            ></div>
+          </div>
+        </section>
+
+        <section id="portfolio">
+          <div class="panel rise">
+            <div class="heading">
+              <h2>
+                <span class="both">
+                  <span lang="en">Portfolio</span>
+                  <span lang="ja">作品</span>
+                </span>
+              </h2>
+            </div>
+            <div class="tiles">
               <a
-                class="project-button"
+                class="tile"
+                href="https://lilyworks.itch.io/dragon-invaders"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="shot"
+                  ><img
+                    src="assets/dragon-invaderz.svg"
+                    alt="Dragon Invaderz title art"
+                    loading="lazy"
+                /></span>
+                <b>Dragon Invaderz</b>
+                <span class="blurb">
+                  <span class="run">
+                    <span>
+                      <span class="both">
+                        <span lang="en"
+                          >A retro shoot-em-up where the dragon is the hero.
+                          Made in Godot, with sounds recorded from an original
+                          Game Boy.</span
+                        >
+                        <span lang="ja"
+                          >ドラゴンが主人公のレトロなシューティングゲーム。Godot製で、効果音は初代ゲームボーイの実機から録音しました。</span
+                        >
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+              <a
+                class="tile"
                 href="https://github.com/pvmathew/picrosso-heroku"
                 target="_blank"
-                >&#60;&#47;&#62;</a
+                rel="noopener"
               >
+                <span class="shot"
+                  ><img
+                    src="assets/picrosso.jpg"
+                    alt="PicrossO board part way through a puzzle"
+                    loading="lazy"
+                /></span>
+                <b>PicrossO</b>
+                <span class="blurb">
+                  <span class="run">
+                    <span>
+                      <span class="both">
+                        <span lang="en"
+                          >Play Picross online with your friends. Everyone in
+                          the room fills in the same puzzle.</span
+                        >
+                        <span lang="ja"
+                          >友達と一緒にピクロスの部屋に参加して、協力プレーで解いてみよう！</span
+                        >
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+              <a
+                class="tile"
+                href="https://github.com/pvmathew/nh-trading-club"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="shot"
+                  ><img
+                    src="assets/nhtc.jpg"
+                    alt="Item listings in New Horizons Trading Club"
+                    loading="lazy"
+                /></span>
+                <b>New Horizons Trading Club</b>
+                <span class="blurb">
+                  <span class="run">
+                    <span>
+                      <span class="both">
+                        <span lang="en"
+                          >List your extra Animal Crossing: New Horizons items
+                          and trade them for bells.</span
+                        >
+                        <span lang="ja"
+                          >あつ森で集めた予備のアイテムを投稿して、ベルと交換するサイト。</span
+                        >
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+              <a
+                class="tile"
+                href="https://github.com/pvmathew/final_project"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="shot"
+                  ><img
+                    src="assets/recipe.jpg"
+                    alt="Three phone screens from the recipe app"
+                    loading="lazy"
+                /></span>
+                <b>Recipe Disaster</b>
+                <span class="blurb">
+                  <span class="run">
+                    <span>
+                      <span class="both">
+                        <span lang="en"
+                          >Can't decide what to make for dinner? Let this recipe
+                          searching app decide for you.</span
+                        >
+                        <span lang="ja"
+                          >夕食に何を作るか迷ったら、このアプリに決めてもらおう。</span
+                        >
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+              <a
+                class="tile"
+                href="https://github.com/pvmathew/yt-clone-2"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="shot"
+                  ><img
+                    src="assets/metube.jpg"
+                    alt="A video page in MeTube"
+                    loading="lazy"
+                /></span>
+                <b>MeTube</b>
+                <span class="blurb">
+                  <span class="run">
+                    <span>
+                      <span class="both">
+                        <span lang="en"
+                          >Upload and search videos in this YouTube
+                          look-alike.</span
+                        >
+                        <span lang="ja"
+                          >動画の投稿や検索ができる、YouTube風のウェブアプリ。</span
+                        >
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </a>
             </div>
-
-            <div class="desc">Play Picross Online with your friends!</div>
+            <div class="more">
+              <h3>
+                <span class="both">
+                  <span lang="en">See more</span>
+                  <span lang="ja">もっと見る</span>
+                </span>
+              </h3>
+              <a
+                href="https://github.com/pvmathew"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub"
+              >
+                <img src="assets/icons/github.svg" alt="" />
+              </a>
+              <a
+                href="https://lilyworks.itch.io/"
+                target="_blank"
+                rel="noopener"
+                aria-label="itch.io"
+              >
+                <img src="assets/icons/itch.svg" alt="" />
+              </a>
+            </div>
           </div>
-        </div>
-        <div class="project" id="metube">
-          <img class="darken" src="./assets/metube2.webp" />
-          <div class="description hide">
-            <div style="left: 25%">
-              <div class="head">
-                <h1>MeTube</h1>
+        </section>
+
+        <section id="history">
+          <div class="panel rise">
+            <div class="heading">
+              <h2>
+                <span class="both">
+                  <span lang="en">History</span>
+                  <span lang="ja">経歴</span>
+                </span>
+              </h2>
+            </div>
+            <div class="life">
+              <img class="photo" src="assets/photo.jpg" alt="Pavin Mathew" />
+              <div>
+                <p>
+                  <span class="both">
+                    <span lang="en"
+                      >I studied Computer Science and Japanese at UC Davis, then
+                      moved to Japan in 2017 to teach English with the JET
+                      Programme. I spent four years with students across ten
+                      rural schools, planning each lesson with the Japanese
+                      staff.</span
+                    >
+                    <span lang="ja"
+                      >カリフォルニア大学デービス校でコンピュータサイエンスと日本語を学び、2017年にJETプログラムで来日しました。地方の十校で四年間、日本人の先生方と一緒に授業を考えながら英語を教えました。</span
+                    >
+                  </span>
+                </p>
+                <p>
+                  <span class="both">
+                    <span lang="en"
+                      >Around 2018, I came back to code for myself. I started
+                      doing it professionally in 2021, first in Osaka and then
+                      remotely for companies in Tokyo. These days, I am a tech
+                      lead at LegalOn, and on the side, I do game development
+                      too.</span
+                    >
+                    <span lang="ja"
+                      >2018年ごろに独学でコードの世界へ戻り、2021年からエンジニアとして働き始めました。まずは大阪で、その後は東京の会社でリモート勤務をしています。今はLegalOnでテックリードを務め、趣味でゲームも開発しています。</span
+                    >
+                  </span>
+                </p>
                 <a
-                  class="project-button"
-                  href="https://github.com/pvmathew/yt-clone-2"
+                  class="button"
+                  href="Pavin-Mathew-Resume.pdf"
                   target="_blank"
-                  >&#60;&#47;&#62;</a
+                  rel="noopener"
                 >
+                  <span class="both">
+                    <span lang="en">Full resume</span>
+                    <span lang="ja">履歴書（英語）</span>
+                  </span>
+                  <svg
+                    class="icon"
+                    aria-hidden="true"
+                    viewBox="0 0 9 9"
+                    shape-rendering="crispEdges"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M4 0h5v1h-5zM7 1h2v1h-2zM0 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h8v1h-8z"
+                    ></path>
+                  </svg>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
               </div>
-
-              <div class="desc">
-                Upload and search videos through this YouTube look-a-like.
+            </div>
+            <div class="row">
+              <h3>
+                <span class="both">
+                  <span lang="en">Employment</span>
+                  <span lang="ja">職歴</span>
+                </span>
+              </h3>
+              <ol class="jobs">
+                <li>
+                  <h3>LegalOn</h3>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en"
+                        >Senior Software Engineer (Tech Lead)</span
+                      >
+                      <span lang="ja"
+                        >シニアソフトウェアエンジニア（テックリード）</span
+                      >
+                    </span>
+                  </p>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en">2025 - Now, Tokyo (Remote)</span>
+                      <span lang="ja">2025 - 現在、東京（リモート）</span>
+                    </span>
+                  </p>
+                  <p class="text">
+                    <span class="both">
+                      <span lang="en"
+                        >Led UI development of a two-way contract translation
+                        workflow for LegalOn Cloud using React and Go,
+                        supporting 30+ languages. Built a system where parallel
+                        AI agents turn user stories into tested features.</span
+                      >
+                      <span lang="ja"
+                        >ReactとGoを使い、三十以上の言語に対応するLegalOn
+                        Cloudの双方向契約書翻訳のUI開発をリード。並列で動くAIエージェントが、ユーザーストーリーをテスト済みの機能に変える仕組みを構築。</span
+                      >
+                    </span>
+                  </p>
+                </li>
+                <li>
+                  <h3>Autify</h3>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en">Senior Software Engineer</span>
+                      <span lang="ja">シニアソフトウェアエンジニア</span>
+                    </span>
+                  </p>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en">2022 - 2025, Tokyo (Remote)</span>
+                      <span lang="ja">2022 - 2025、東京（リモート）</span>
+                    </span>
+                  </p>
+                  <p class="text">
+                    <span class="both">
+                      <span lang="en"
+                        >Delivered 15+ user-facing features across the Autify
+                        No-Code testing platform using React, TypeScript, and
+                        Rails. Led a silent migration of the editor’s Redux
+                        architecture. Mentored 4 teammates.</span
+                      >
+                      <span lang="ja"
+                        >React、TypeScript、Railsを使い、ノーコードのテストプラットフォームで十五以上の機能を提供。エディタのRedux構成の移行をリードし、四人の同僚のメンターを担当。</span
+                      >
+                    </span>
+                  </p>
+                </li>
+                <li>
+                  <h3>Sure Innovations</h3>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en">Frontend Engineer</span>
+                      <span lang="ja">フロントエンドエンジニア</span>
+                    </span>
+                  </p>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en">2021 - 2022, Osaka</span>
+                      <span lang="ja">2021 - 2022、大阪</span>
+                    </span>
+                  </p>
+                  <p class="text">
+                    <span class="both">
+                      <span lang="en"
+                        >Built responsive UI components for the MIRAP property
+                        search platform using React and Next.js.</span
+                      >
+                      <span lang="ja"
+                        >ReactとNext.jsを使い、物件検索サイトMIRAPのレスポンシブなUIコンポーネントを開発。</span
+                      >
+                    </span>
+                  </p>
+                </li>
+                <li>
+                  <h3>JET Programme</h3>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en">Assistant Language Teacher</span>
+                      <span lang="ja">外国語指導助手</span>
+                    </span>
+                  </p>
+                  <p class="meta">
+                    <span class="both">
+                      <span lang="en">2017 - 2021, Japan</span>
+                      <span lang="ja">2017 - 2021、日本</span>
+                    </span>
+                  </p>
+                  <p class="text">
+                    <span class="both">
+                      <span lang="en"
+                        >Taught English to K-8 students across 10 rural schools,
+                        working with Japanese staff to adapt lessons for each
+                        class.</span
+                      >
+                      <span lang="ja"
+                        >地方の十校で小中学生に英語を指導。日本人の先生方と協力し、クラスごとに授業を調整。</span
+                      >
+                    </span>
+                  </p>
+                </li>
+              </ol>
+            </div>
+            <div class="row">
+              <h3>
+                <span class="both">
+                  <span lang="en">Education</span>
+                  <span lang="ja">学歴</span>
+                </span>
+              </h3>
+              <div>
+                <h3>
+                  <span class="both">
+                    <span lang="en"
+                      >UC Davis
+                      <em
+                        >B.S. in Computer Science and B.A. in Japanese</em
+                      ></span
+                    >
+                    <span lang="ja"
+                      >カリフォルニア大学デービス校
+                      <em>コンピュータサイエンス学士、日本語学士</em></span
+                    >
+                  </span>
+                </h3>
+                <p class="meta">2012 - 2017</p>
+              </div>
+            </div>
+            <div class="row">
+              <h3>
+                <span class="both">
+                  <span lang="en">Certifications</span>
+                  <span lang="ja">資格</span>
+                </span>
+              </h3>
+              <div>
+                <h3>
+                  <span class="both">
+                    <span lang="en">JLPT N1</span>
+                    <span lang="ja">日本語能力試験 N1</span>
+                  </span>
+                </h3>
+                <p class="meta">2017</p>
+                <p class="text">
+                  <span class="both">
+                    <span lang="en"
+                      >Level 1 of the Japanese-Language Proficiency Test</span
+                    >
+                    <span lang="ja">日本語能力試験の最上位レベル</span>
+                  </span>
+                </p>
               </div>
             </div>
           </div>
-        </div>
-        <div class="project" id="trading-club">
-          <img class="darken" src="./assets/nhtc2.webp" />
-          <div class="description hide">
-            <div style="left: 35%">
-              <div class="head">
-                <h1>New Horizons Trading Club</h1>
-                <a
-                  class="project-button"
-                  href="https://github.com/pvmathew/nh-trading-club"
-                  target="_blank"
-                  >&#60;&#47;&#62;</a
-                >
-              </div>
+        </section>
+      </main>
 
-              <div class="desc">
-                List your extra items up for sale on this Animal Crossing: New
-                Horizons web portal.
-              </div>
+      <footer id="contact">
+        <div class="tree">
+          <img
+            src="assets/tree.png"
+            alt="A pixel art sloth in red headphones, eating a leaf in a big tree"
+          />
+          <img class="note" src="assets/note.svg" alt="" />
+        </div>
+        <div class="contact">
+          <div class="panel">
+            <div class="heading">
+              <h2>
+                <span class="both">
+                  <span lang="en">Contact</span>
+                  <span lang="ja">連絡先</span>
+                </span>
+              </h2>
+              <p>
+                <span class="both">
+                  <span lang="en">Say hello in English or Japanese!</span>
+                  <span lang="ja">日本語でも英語でも、お気軽にどうぞ！</span>
+                </span>
+              </p>
+            </div>
+            <div class="links">
+              <a href="mailto:pvmathew.dev@gmail.com">
+                <img src="assets/icons/email.svg" alt="" />
+                <span>
+                  <b>
+                    <span class="both">
+                      <span lang="en">Email</span>
+                      <span lang="ja">メール</span>
+                    </span>
+                  </b>
+                  <small>pvmathew.dev@gmail.com</small>
+                </span>
+              </a>
+              <a
+                href="https://github.com/pvmathew"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="assets/icons/github.svg" alt="" />
+                <span>
+                  <b>
+                    <span class="both">
+                      <span lang="en">Code</span>
+                      <span lang="ja">コード</span>
+                    </span>
+                  </b>
+                  <small>pvmathew</small>
+                </span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/pavin-mathew"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="assets/icons/linkedin.svg" alt="" />
+                <span>
+                  <b>
+                    <span class="both">
+                      <span lang="en">LinkedIn</span>
+                      <span lang="ja">LinkedIn</span>
+                    </span>
+                  </b>
+                  <small>pavin-mathew</small>
+                </span>
+              </a>
+              <a
+                href="https://lilyworks.itch.io/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="assets/icons/itch.svg" alt="" />
+                <span>
+                  <b>
+                    <span class="both">
+                      <span lang="en">itch.io</span>
+                      <span lang="ja">itch.io</span>
+                    </span>
+                  </b>
+                  <small>lilyworks</small>
+                </span>
+              </a>
             </div>
           </div>
         </div>
-        <div class="project" id="recipe">
-          <img class="darken" src="./assets/recipe4.webp" />
-          <div class="description hide">
-            <div style="left: 45%">
-              <div class="head">
-                <h1>Recipe Disaser</h1>
-                <a
-                  class="project-button"
-                  href="https://github.com/pvmathew/final_project"
-                  target="_blank"
-                  >&#60;&#47;&#62;</a
-                >
-              </div>
+      </footer>
+    </div>
 
-              <div class="desc">
-                Can't decide on what to make for dinner? Let this recipe
-                searching app decide for you!
-              </div>
-            </div>
-          </div>
+    <dialog aria-labelledby="post-title">
+      <article>
+        <button class="close" aria-label="Close">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 9 9"
+            shape-rendering="crispEdges"
+            fill="currentColor"
+          >
+            <path
+              d="M0 0h2v1h-2zM7 0h2v1h-2zM0 1h3v1h-3zM6 1h3v1h-3zM1 2h3v1h-3zM5 2h3v1h-3zM2 3h5v1h-5zM3 4h3v1h-3zM2 5h5v1h-5zM1 6h3v1h-3zM5 6h3v1h-3zM0 7h3v1h-3zM6 7h3v1h-3zM0 8h2v1h-2zM7 8h2v1h-2z"
+            ></path>
+          </svg>
+        </button>
+        <div class="scroller" tabindex="0">
+          <p class="meta" id="post-date"></p>
+          <h2 id="post-title"></h2>
+          <div class="prose"></div>
         </div>
-        <div class="project" id="see-more">
-          <div class="text">
-            <h1>Other Projects</h1>
+      </article>
+    </dialog>
 
-            <a href="https://lilyworks.itch.io/" target="_blank">
-              <div id="godot" class="image" style="top: 120px; right: 80px">
-                <img
-                  src="https://godotengine.org/assets/press/icon_monochrome_dark.png"
-                  alt="godot icon"
-                  srcset=""
-                />
-              </div>
-            </a>
-            <a href="https://github.com/pvmathew" target="_blank">
-              <div id="github" class="image" style="top: 230px; right: 80px">
-                <img
-                  src="https://icon-library.com/images/github-icon-white/github-icon-white-6.jpg"
-                  alt="github icon"
-                  srcset=""
-                />
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div id="contact">
-        <h1>Get in touch.</h1>
-        <a class="mail-link" href="mailto:pvmathew.dev@gmail.com"
-          >pvmathew.dev@gmail.com</a
+    <template id="star">
+      <a>
+        <svg
+          class=""
+          aria-hidden="true"
+          viewBox="0 0 7 7"
+          shape-rendering="crispEdges"
+          fill="currentColor"
         >
-      </div>
-      <footer></footer>
-    </div>
-    <div id="about">
-      <div class="image">
-        <img src="/assets/about_pic.jpg" alt="Photo of " srcset="" />
-      </div>
-      <div class="text">
-        <h2>Who am I?</h2>
-        <p id="about-1">Hi there! My name is Pavin.</p>
-        <p id="about-2">
-          I'm a self-taught web developer with years of experience designing and
-          developing scalable websites.
-        </p>
-        <p id="about-3">
-          I first started my web development journey on freecodecamp.org, and
-          have since designed a wide variety of both front-end and full-stack
-          applications using React and Rails.
-        </p>
-        <a id="about-4" href="https://github.com/pvmathew">
-        </a>
-      </div>
-    </div>
+          <path
+            d="M3 0h1v1h-1zM3 1h1v1h-1zM2 2h3v1h-3zM0 3h7v1h-7zM2 4h3v1h-3zM3 5h1v1h-1zM3 6h1v1h-1z"
+          ></path>
+        </svg>
+        <span class="title"></span>
+        <small></small>
+      </a>
+    </template>
   </body>
 </html>
