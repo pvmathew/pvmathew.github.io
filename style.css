@@ -247,7 +247,8 @@ h1 [lang="ja"] {
 
 .intro p {
   grid-column: 2;
-  max-width: 34em;
+  max-width: 40em;
+  text-wrap: balance;
   margin-top: 22px;
   font-size: 21px;
 }
@@ -987,7 +988,7 @@ article {
 
   .languages {
     flex-basis: 100%;
-    margin-left: -14px;
+    justify-content: flex-end;
   }
 
   .intro {
