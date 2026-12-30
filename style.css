@@ -390,10 +390,16 @@ article {
 .posts .title,
 .posts small {
   padding: 0 6px;
-  background: var(--night);
+}
+
+/* A wrapped title is wider than its words, so a background would hide the line. */
+.posts .title {
+  -webkit-text-stroke: 8px var(--night);
+  paint-order: stroke fill;
 }
 
 .posts small {
+  background: var(--night);
   font-size: 16px;
   color: var(--soft);
 }
@@ -858,6 +864,13 @@ article {
 .prose img {
   max-width: 100%;
   image-rendering: auto;
+}
+
+/* Italics right under an image are its caption. */
+.prose img + em {
+  display: block;
+  color: var(--soft);
+  line-height: 1.5;
 }
 
 .prose blockquote {

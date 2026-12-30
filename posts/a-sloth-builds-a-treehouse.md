@@ -1,13 +1,16 @@
-I've been building a little system for myself lately. It's catered specifically to me, and I've been adding to it bit by bit.
+![Mount Fuji with a snowy peak under a clear blue sky](assets/mount-fuji.jpg)
+*Mount Fuji, from my winter trip to Yamanashi.*
 
-But I wasn't really sure if what I'd been making was progress in the natural sense. I wasn't sure if I was just building directionlessly, going up and down, left and right.
+Lately, I've been building a system to make my life a little bit easier next year. It's catered specifically to pain points I've been facing in my daily life, and I've been adding to it bit by bit over time.
 
-Then I wrote a changelog for it. For every version, I wrote down what I changed, and under each change, why I wanted it. I refined it and rewrote lots of it, to the point where I'd be willing to show it to somebody.
+For a while, I wasn't sure if what I'd been making was progressing in any meaningful way, or if I was just building directionlessly.
+
+So I ended up writing a changelog for it today. For every version, I wrote down what I changed and why I wanted it. I refined it and rewrote lots of it, to the point where I'd be willing to show it to someone like my brother.
 
 ## What I noticed
 
-**I haven't been directionless.** I've been directionful, you know? While I was building, each change just felt like one more small thing. But reading them all back in order, I could see I'd been building it one block at a time.
+**I actually haven't been directionless at all.** While I was building, each change just felt like one more small thing I needed at the moment. But reading them all back in order gave me a clearer image of exactly what I've been building. I could finally see that I've just been building it one block at a time.
 
-**The user can be me.** I'm content with my heart and my intuition for building things. With the ideas I have, and with them actually amounting to something that I feel is meaningful to a user. In this case, the user just happens to be me.
+**The user can be me.** I'm feeling a level of contentment now with my intuition for building, and I feel stronger about my ideas amounting to meaningful and helpful experiences for any end user. In this case, it just so happens the user is, well, me.
 
-So if you're ever unsure whether you're getting anywhere, try writing down what you changed, and why. It was a really productive exercise for me.
+If you're ever unsure whether you're making any legitimate progress, try writing down what you changed! Regardless of the subject, I believe it can be a really productive exercise for anyone.
