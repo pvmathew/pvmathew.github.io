@@ -1,6 +1,6 @@
 This autumn, my team migrated entirely to AI native development. I was genuinely curious. What is AI native development, really, and how would I approach it?
 
-I spent a lot of November alone with Claude Code, with as little outside influence as possible, trying to work that answer out for myself. I'm an explorer at heart, and getting to deliver high-impact, user-facing features using industry-leading development practices like this was a really awesome opportunity.
+I spent a lot of November alone with Claude Code, with as little outside influence as possible, trying to work that answer out for myself. I'm an explorer at heart, and getting to build real features in such a new way was a really awesome opportunity.
 
 I explored as much as I could, found many solutions, and created a flow for myself. But by the end of it, I was pretty disgruntled with it, and I ended up rewriting it and starting that first project again from scratch.
 

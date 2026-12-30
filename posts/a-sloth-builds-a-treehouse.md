@@ -11,6 +11,6 @@ So I ended up writing a changelog for it today. For every version, I wrote down 
 
 **I actually haven't been directionless at all.** While I was building, each change just felt like one more small thing I needed at the moment. But reading them all back in order gave me a clearer image of exactly what I've been building. I could finally see that I've just been building it one block at a time.
 
-**The user can be me.** I'm feeling a level of contentment now with my intuition for building, and I feel stronger about my ideas amounting to meaningful and helpful experiences for any end user. In this case, it just so happens the user is, well, me.
+**The user can be me.** I'm feeling a level of contentment now with my intuition for building, and I feel stronger about my ideas amounting to something meaningful and helpful for whoever uses them. In this case, it just so happens that's, well, me.
 
 If you're ever unsure whether you're making any legitimate progress, try writing down what you changed! Regardless of the subject, I believe it can be a really productive exercise for anyone.
